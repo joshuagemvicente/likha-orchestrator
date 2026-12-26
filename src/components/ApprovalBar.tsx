@@ -309,17 +309,22 @@ function QuestionForm(
         </scrollbox>
         <Clickable
           flexDirection="row"
+          gap={2}
           flexShrink={0}
           backgroundColor={
             "send" in at && focused ? theme.bg.overlay : undefined
           }
           onClick={send}
         >
-          <text flexGrow={1} fg={"send" in at ? theme.text.accent : undefined}>
+          <text
+            flexGrow={1}
+            flexShrink={0}
+            fg={"send" in at ? theme.text.accent : undefined}
+          >
             {"send" in at ? `${g.cursor} ` : "  "}Send
           </text>
-          <text flexShrink={0} attributes={textStyle.muted}>
-            {`${hidden ? "PgUp/PgDn or scroll to read all · " : ""}Enter pick · Esc skip`}
+          <text attributes={textStyle.muted} wrapMode="none" truncate>
+            {`${hidden ? "PgUp/PgDn scroll · " : ""}Enter pick · Esc skip`}
           </text>
         </Clickable>
       </Pane>

@@ -243,3 +243,24 @@ test("a questionnaire longer than half the screen scrolls; Send stays in sight a
   expect(answers).toEqual([["accept", { other: "hi" }]]);
   r.renderer.destroy();
 });
+
+test("in a narrow pane the hint gives way, so Send keeps its one row", async () => {
+  const width = 40;
+  const r = await testRender(
+    <ApprovalBar
+      request={{ ...request, title: "Long question. ".repeat(40) }}
+      summary=""
+      width={width}
+      focused
+      onFocus={() => {}}
+      onRespond={() => {}}
+    />,
+    { width, height: 24 },
+  );
+  await r.renderOnce();
+  await r.renderOnce();
+  const lines = r.captureCharFrame().trimEnd().split("\n");
+  expect(lines.at(-1)).toContain("━━━━");
+  expect(lines.at(-2)).toMatch(/Send +PgUp/);
+  r.renderer.destroy();
+});
